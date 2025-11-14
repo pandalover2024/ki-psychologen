@@ -1,0 +1,228 @@
+/* ----------------------------------------------------------
+   GLOBAL
+---------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0d1117;
+    font-family: "Inter", Arial, sans-serif;
+    color: #e6edf3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 15px;
+}
+
+/* ----------------------------------------------------------
+   AUTH CARD
+---------------------------------------------------------- */
+.auth-card {
+    width: min(90%, 400px);
+    background: #111418;
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+    text-align: center;
+}
+
+.auth-card h2 {
+    font-size: 26px;
+    margin-bottom: 22px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 14px;
+    background: #0e1217;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    color: white;
+    font-size: 15px;
+}
+
+.auth-card input::placeholder {
+    color: #8b949e;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 14px;
+    background: #1f6feb;
+    color: white;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: #0052ff;
+}
+
+.switch-text {
+    margin-top: 15px;
+    color: #b3b3b3;
+    cursor: pointer;
+}
+.switch-text:hover {
+    text-decoration: underline;
+}
+
+/* ----------------------------------------------------------
+   CHAT CONTAINER
+---------------------------------------------------------- */
+.chat-wrapper {
+    width: min(95%, 500px);
+    height: 92vh;
+    background: #111418;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.48);
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-title {
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 14px;
+    font-weight: 900;
+    color: #2e8cff;
+}
+
+/* ----------------------------------------------------------
+   MESSAGES
+---------------------------------------------------------- */
+.chat-box {
+    flex: 1;
+    background: #0e1217;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 14px;
+    overflow-y: auto;
+    margin-bottom: 14px;
+}
+
+.msg-user {
+    background: #1f6feb;
+    color: white;
+    padding: 12px;
+    margin: 10px 0;
+    max-width: 85%;
+    margin-left: auto;
+    border-radius: 12px;
+}
+
+.msg-ai {
+    background: #238636;
+    color: white;
+    padding: 12px;
+    margin: 10px 0;
+    max-width: 85%;
+    margin-right: auto;
+    border-radius: 12px;
+}
+
+/* ----------------------------------------------------------
+   TYPING INDICATOR
+---------------------------------------------------------- */
+.typing-indicator {
+    display: none;
+    gap: 6px;
+    padding-left: 5px;
+    margin-bottom: 10px;
+}
+
+.typing-indicator span {
+    width: 10px;
+    height: 10px;
+    background: #8b949e;
+    border-radius: 50%;
+    animation: typing 1s infinite;
+    opacity: 0.6;
+}
+
+.typing-indicator span:nth-child(2) { animation-delay: .2s; }
+.typing-indicator span:nth-child(3) { animation-delay: .4s; }
+
+@keyframes typing {
+    0% { transform: translateY(0); opacity: .4; }
+    50% { transform: translateY(-6px); opacity: 1; }
+    100% { transform: translateY(0); opacity: .4; }
+}
+
+/* ----------------------------------------------------------
+   INPUT BAR
+---------------------------------------------------------- */
+.input-area {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    background: #0e1217;
+    border: 1px solid #30363d;
+    color: white;
+}
+
+.send-btn {
+    background: #1f6feb;
+    padding: 14px 20px;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+    border: none;
+}
+
+.send-btn:hover {
+    background: #0052ff;
+}
+
+/* ----------------------------------------------------------
+   LOGOUT
+---------------------------------------------------------- */
+.logout-btn {
+    background: #e11d48;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    color: white;
+    font-weight: bold;
+    width: 100%;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+/* ----------------------------------------------------------
+   FOOTER
+---------------------------------------------------------- */
+.footer {
+    color: #8b949e;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE
+---------------------------------------------------------- */
+@media (max-width: 600px) {
+    .chat-wrapper {
+        padding: 16px;
+        height: 95vh;
+        border-radius: 0;
+    }
+
+    .msg-user, .msg-ai {
+        max-width: 100%;
+    }
+}

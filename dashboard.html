@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KI Psychologe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="chat-dark">
+
+<div class="chat-wrapper">
+
+  <button class="logout-btn" onclick="logoutUser()">Logout</button>
+
+  <h1 class="chat-title">KI Psychologe</h1>
+
+  <div id="messages" class="chat-box"></div>
+
+  <div id="typing" class="typing-indicator" style="display:none;">
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- FIXED INPUT ROW -->
+  <div class="input-area">
+    <input id="inputMsg" placeholder="Schreib hier…" class="chat-input">
+    <button id="sendBtn" class="send-btn">Senden</button>
+  </div>
+
+  <footer class="footer">
+    Das ist eine KI Psychologe, kein echter Psychologe.<br>
+    Bei akuten Fällen bitte professionelle Hilfe suchen.<br>
+    Notfälle: TelefonSeelsorge 0800-1110111.
+  </footer>
+
+</div>
+
+
+<script>
+// DOM elements
+const messages = document.getElementById("messages");
+const input = document.getElementById("inputMsg");
+const typing = document.getElementById("typing");
+const sendBtn = document.getElementById("sendBtn");
+
+const userId = localStorage.getItem("userUID");
+if (!userId) window.location.href = "index.html";
+
+// Message bubble creator
+function addMessage(text, who) {
+  const div = document.createElement("div");
+  div.className = who === "user" ? "msg-user" : "msg-ai";
+  div.textContent = text;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+// Load chat history
+async function loadHistory() {
+  try {
+    const res = await fetch("http://localhost:3000/api/history", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ user: userId })
+    });
+
+    const history = await res.json();
+    history.forEach(m => addMessage(m.text, m.role));
+  } catch (e) {
+    console.error("History load error:", e);
+  }
+}
+loadHistory();
+
+
+// Send message
+async function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  typing.style.display = "flex";
+
+  const res = await fetch("http://localhost:3000/api/chat", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ message: text, user: userId })
+  });
+  const data = await res.json();
+
+  typing.style.display = "none";
+  addMessage(data.content, "ai");
+}
+
+// Click send
+sendBtn.onclick = sendMessage;
+
+// ENTER to send
+input.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    sendMessage();
+  }
+});
+
+
+// Logout
+function logoutUser() {
+  localStorage.removeItem("userUID");
+  window.location.href = "index.html";
+}
+window.logoutUser = logoutUser;
+</script>
+
+</body>
+</html>

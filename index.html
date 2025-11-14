@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digitaler Psychologe – Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-bg">
+
+<div class="auth-wrapper">
+
+  <div class="auth-card" id="auth-card">
+    
+    <h2 id="form-title">Willkommen zurück</h2>
+
+    <!-- LOGIN FORM -->
+    <div id="login-form">
+      <input id="login-email" type="email" placeholder="E-Mail">
+      <input id="login-pass" type="password" placeholder="Passwort">
+      <button class="primary-btn" onclick="login()">Anmelden</button>
+
+      <p class="switch-text" onclick="switchToRegister()">
+        Noch kein Konto? Jetzt registrieren
+      </p>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="register-form" style="display:none;">
+      <input id="reg-email" type="email" placeholder="E-Mail">
+      <input id="reg-pass" type="password" placeholder="Passwort">
+      <button class="primary-btn" onclick="registerUser()">Registrieren</button>
+
+      <p class="switch-text" onclick="switchToLogin()">
+        Schon ein Konto? Jetzt anmelden
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+<script type="module" src="auth.js"></script>
+
+<script>
+// =============================
+// Toggle Login / Register
+// =============================
+window.switchToRegister = function () {
+  document.getElementById("login-form").style.display = "none";
+  document.getElementById("register-form").style.display = "block";
+  document.getElementById("form-title").textContent = "Konto erstellen";
+};
+
+window.switchToLogin = function () {
+  document.getElementById("register-form").style.display = "none";
+  document.getElementById("login-form").style.display = "block";
+  document.getElementById("form-title").textContent = "Willkommen zurück";
+};
+</script>
+
+</body>
+</html>
